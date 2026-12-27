@@ -1,0 +1,88 @@
+WHERE THE LAND ENDS | v0.9
+THE PRIVATE EXPEDITION VAULT
+
+1. KEEP YOUR CURRENT DATA SAFE
+Export JSON backups from your working v0.8 app on both desktop and iPhone.
+A backup may contain coordinates, personal photos, financial records and MapShare links.
+Never publish it or send it to GitHub; it is not encrypted.
+
+2. INSTALL THE WEBSITE UPDATE
+Upload ONLY index.html and sw.js from the website folder to the ROOT of your existing
+GitHub repository, replacing the old files. Do not upload the setup folder.
+Commit to the same branch used by GitHub Pages. Wait for deployment, then reopen the app.
+The banner should read V0.9. Offline mode still works if you never set up cloud sync.
+
+3. CREATE YOUR OWN SUPABASE PROJECT
+At https://supabase.com/dashboard create a new project. Choose a region near you.
+Review any plan/cost details before creating. Use a strong database password; do not
+put that password anywhere in Where the Land Ends or GitHub.
+In the dashboard, go to SQL Editor > New query, copy the contents of setup.sql into
+the editor, and Run. This is a one-time setup for a new project.
+Confirm the final results: row_level_security_on = true, exactly three authenticated
+owner-only policies (SELECT, INSERT, UPDATE), and all four anon privilege checks false.
+If anything differs or the query errors, stop. Do not enable sync.
+
+4. AUTHENTICATION
+In Authentication > Users, manually create a user for yourself with email and a strong
+unique password; confirm the user in the dashboard if necessary.
+In Authentication > Sign In / Providers, keep email/password authentication enabled,
+email confirmations enabled, and turn off new-user signups and anonymous sign-ins.
+Protect your Supabase administrator account and GitHub account with MFA.
+The app does not implement login MFA challenges or password-reset flows yet. Do not
+reuse your Supabase administrator password for your app account.
+
+5. CONNECT THE APP
+Find the Project URL in the dashboard's Connect dialog or Data API settings, and the
+publishable key in Settings > API Keys (legacy anon key is also supported).
+On desktop, visit the hosted app and open Sync. Expand connection settings. Paste the
+project URL and PUBLISHABLE key. Never paste a secret or service_role key, database
+password, or a personal access token. Save. Sign in with your app user credentials.
+
+Choose a separate vault passphrase of at least 16 characters (prefer five or more
+random words). Save it in a password manager, separately from your account password.
+Enter it, press Unlock, then Sync now. Confirm the initial upload only if you intend
+to include ALL local records. The client encrypts before upload. The same exact
+passphrase is needed on each device. No recovery key exists; keep local backups.
+
+6. TEST BEFORE USING REAL LOCATION DATA
+Prefer a separate clean browser profile with only a fictional test expedition and no
+personal data. Test upload, a second device/browser, incorrect passphrase, and logout.
+If practical create a temporary second test account (dashboard only, no public signups):
+it should see no vault from the first account. Use its own fictional data to test.
+A signed-out request may be denied; it must never receive someone else's row.
+Ask for help if any test fails. Only after verification, upload real records as desired.
+Test conflict behavior: start from an equal copy on two devices, change both offline,
+then sync one followed by the other. The second must stop at a conflict screen.
+
+7. CONNECT THE IPHONE
+Back up phone data first. Open Sync in the installed app, configure the same project URL
+and publishable key, sign in with your own account, unlock with the SAME vault passphrase,
+and Sync now. On first connection there will usually be two copies. Export BOTH
+before choosing. If your desktop copy is the desired source, choose Use cloud copy.
+If unique data exists on both, STOP and don't choose until those records have been
+combined by another method. No automatic record-level merge is implemented.
+Use the optional foreground auto-sync checkbox only after a successful sync.
+On each fresh app launch, sign in and unlock again. No session token or vault passphrase
+is saved by the app. Data stays local if there's no internet or cloud is not enabled.
+
+LIMITATIONS / PRIVACY
+Snapshots are one encrypted JSON collection per account: AES-256-GCM, PBKDF2-SHA256
+600,000 iterations, random salt and IV per upload, account-bound associated data.
+Cloud storage and transport are encrypted, but this is not independently security-audited.
+Your browser's local storage and exported JSON remain plaintext. GitHub hosts executable
+code; protect that repository and account. Third-party photo/weather services still get
+normal network requests; the vault itself sends ciphertext to your own Supabase project.
+Local data is NOT cleared by locking or signing out. Logout is local even if server
+logout fails. The app cannot run reliably in the background on iPhone.
+Sync is snapshot-based, not record-level merging. Concurrent writes are revision-checked.
+Storage limits: 4 MiB plaintext snapshot (and browser local storage quota). Large photo
+collections may require a future storage architecture; keep offline JSON backups.
+No live tracking, friend access, automatic Garmin integration, or trusted-contact
+authorization is implemented in this release. Continue using Garmin for emergencies.
+Deleting a Supabase account or vault externally can remove cloud data. Local backups
+are the permanent safety net. Do not place any actual personal data in the GitHub repo.
+
+References:
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://supabase.com/docs/guides/getting-started/api-keys
+https://supabase.com/docs/guides/auth/general-configuration
