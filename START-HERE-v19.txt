@@ -1,0 +1,46 @@
+WHERE THE LAND ENDS — V1.9 | FIELD TEST LABORATORY
+
+UPDATE FROM V1.8
+1. Keep a safe independent backup of the current workspace and archive packages.
+2. Upload only index.html and sw.js from this ZIP to the root of your existing
+   GitHub Pages repository; commit the two replacements.
+   No Supabase migration, new tables, or new API keys are required.
+   Retain explorers.html, journal.html, manifest, and existing icons.
+3. Wait for Pages deploy, close/reopen your iPhone web app, and verify V1.9.
+4. Open More > Field test lab (or Settings > Field test lab).
+
+FOUR LAB VIEWS
+- TEST MATRIX: choose actual release and environment (desktop, iPhone, field/offline).
+  Record a manual Pass, Fail or Blocked with observed evidence. No untested scenario
+  is marked passed. Latest result determines scope totals; all results are retained
+  until explicitly removed. A failed or blocked result can open a linked bug draft.
+- ISSUES & IDEAS: log defects, usability observations, and feature requests;
+  set severity, area, status, release, environment, and reproduction observations.
+  Edit or filter by status/search. Conflict guards protect old drafts after sync.
+- ROADMAP: planned design/development through Feb 14, feature freeze Feb 15,
+  stabilization Feb 15–28, preparation Mar 1–5, Operation Pacific Mar 6–13
+  (planned), and Mar 14–21 review. Task status is manual; dates don't mark tasks
+  complete automatically. Release history is descriptive.
+- FIELD TRIAL: record local rehearsals and actual expedition field observations
+  for usability and refinement; future observations are rejected.
+
+PRIVATE DATA
+The lab is included in the existing expedition JSON snapshot and encrypted
+cloud synchronization. It uses no additional server API, and is never
+automatically published in the journal or directory. The ordinary local
+workspace and JSON exports are not encrypted; exported review reports and QA
+JSON are plaintext, so store privately and check them before sharing.
+The QA JSON/review report contain only lab records. Full workspace backups
+remain the restore mechanism. Do not enter credentials or sensitive locations.
+The V1.8 individually encrypted media archive is separate; its actual saving
+and cross-device Storage operations still need live validation with a harmless
+test file. Do NOT mark those tasks passed until tested. Manual test history is
+not proof of security. Never overwrite real records to test restore or conflicts.
+
+VALIDATION
+Nine automated JavaScript suites passed including prior vault, journal,
+community, archive, and new lab behavior. Tests use fictional fixtures, Web
+Crypto, and simulated browser / network / IndexedDB. No live Supabase, deployed
+website or real iPhone testing has been performed by the builder.
+Keep the personal pilot closed until the additional multi-account security and
+field testing planned in the roadmap are completed.
