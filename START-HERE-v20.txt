@@ -1,0 +1,92 @@
+WHERE THE LAND ENDS — V2.0 | PERSONAL FIELD BETA
+A consolidation milestone, not a public launch or certification for field use.
+
+DEPLOY FROM V1.9
+1. Keep independent workspace backups, encrypted archive exports, and the original
+   passphrase. Make sure both devices have a known good copy before updating.
+2. Upload only index.html and sw.js to the ROOT of the existing GitHub Pages
+   repository. Commit the two replacements.
+   NO new Supabase tables, policies, storage buckets, domain or API keys required.
+   Retain explorers.html, journal.html, manifest.webmanifest and existing icons.
+3. Wait for Pages deploy, then reopen the app ONLINE on each device. Verify V2.0.
+   On first upgrade the page may briefly have an older controlling service
+   worker. Use Field > Basecamp > Device & offline checks > Check for app update,
+   then save any drafts and reopen online. DO NOT clear site data, delete the PWA
+   or remove its browser storage to force an update; that can remove local notes
+   and encrypted device archive copies.
+4. Use the existing Field nav button (Basecamp is now the initial Field view),
+   or Home > Field basecamp. Existing waypoints, GPS & GPX, and notes are still in
+   the Field subnavigation.
+
+WHAT CHANGED
+- Compact Basecamp shortcuts for waypoints, GPS/trails, wildlife, ecological
+  passport, conditions, and encrypted archive. Active GPS recording indication.
+- Quick private notes: save to the original existing fieldJournal without
+  requesting GPS. Changing selected expedition pins the unsaved draft to its
+  original expedition. If the trip differs, ask before saving. Existing notes
+  and chronicle projections remain intact. Unsaved drafts are in memory;
+  save or copy them before closing the app.
+- Check browser connection indication, local saved-copy equality, snapshot
+  byte size (against the 4 MiB vault limit, NOT total browser / Storage quota),
+  vault session, local checkpoint digest and service worker shell version.
+  Checks do not contact cloud, request locations, or mark tests passed.
+  A matching digest is NOT evidence that the remote database is unchanged.
+- "Refresh offline pack" explicitly downloads only public app-shell assets from
+  the hosting origin; never personal data. "Check for app update" asks the
+  browser to check the worker. There is no forced reload.
+- Manual V2.0 test matrix adds Basecamp checking. V1.9 and earlier scope results
+  stay unchanged. Current tests start Not run; the field trial is still planned.
+
+OFFLINE CACHE REFINEMENT
+The V2.0 service worker fetches and verifies the exact V2.0 HTML build marker,
+  caches the complete shell and installation assets, and activates only after
+  success. App startup uses this version-matched cache first; public journal /
+  explorer directory and other URLs have no private app-shell fallback, and
+  cross-origin API responses are never intercepted. Missing/invalid cache is
+  truthfully reported. Earlier legacy caches are left untouched; V2.0 uses a
+  scope-specific cache name so unrelated deployments aren't removed.
+  Version changes after V2.0 must change the HTML build marker, VERSION and
+  versioned cache key together; deploy both index.html and sw.js as a pair.
+  Cache-first startup may require a second online reopen after an update.
+  The explicit Refresh offline pack action can restore an evicted shell while
+  connected, provided the worker and deployed HTML version match.
+  A cache confirmation is not proof of offline launch; test it.
+
+FIRST MANUAL CHECKS — USE A NON-SENSITIVE SAMPLE
+1. Open V2.0 online on desktop and iPhone. Check Device & offline checks.
+   Expect V2.0 shell confirmed once the current worker controls each page.
+   If a mismatch or incomplete status appears, save drafts, check update and
+   reopen online; use Refresh offline pack if needed.
+2. Save an expendable quick note to an actual selected trip. Check existing
+   Field notes and Chronicles, then reload. Test a pinned draft with a different
+   selected trip. Do not enter real private details in test screenshots.
+3. Once the shell is confirmed, test airplane mode on both devices: reopen
+   the app, switch local views, save a harmless note, reopen and verify.
+   Live conditions, paper searches, public readers and cloud sync need internet.
+4. Reconnect and verify ordinary encrypted snapshot sync. Use independent
+   backups before testing conflict or restore, and test conflicts only with
+   synthetic data on a separate browser/account.
+5. Perform V1.8 archive verification using harmless JPG/PDF/text sample:
+   verify passphrase, encrypt/save locally, export independent .wtle, explicit
+   upload/verify, retrieve on other device, download original and compare bytes.
+   Wrong-passphrase, lock, and cross-account policy behavior require separate tests.
+   Local encrypted archive access after an offline restart still needs online sign-in.
+6. Mark actual observations in Field test lab (Version 2.0, device context).
+   Never mark a result pass solely on these automated tests.
+
+NOTE ON PRIVACY & LIMITS
+The ordinary local workspace and exported JSON remain plaintext; the existing
+cloud vault and separate file archive use their existing encryption. The quick
+note path protects against detected external localStorage changes and failed
+saves; the older app's other editing paths are not fully multi-tab safe. Use one
+active browser profile per account and only one editing session per device.
+Do not place sensitive files in the new archive before live storage/permission
+validation. Cloud sync and the file archive have separate limits. The app is
+not an emergency system; use independent maps, Garmin inReach and backups.
+
+TEST STATUS
+Eleven automated suites passed, including service worker and cache simulation,
+version/device-scoped lab, new quick-capture protections, old functionality,
+real WebCrypto file encryption and mocked cloud/IndexedDB behavior. Actual
+deployed-site, iPhone, offline launch and real Supabase archive validation
+remain pending. This is a personal beta and not ready for unrestricted signups.
