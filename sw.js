@@ -1,8 +1,8 @@
-// Where the Land Ends V2.2 — only cache the exact versioned public app shell.
+// Where the Land Ends V2.3 — only cache the exact versioned public app shell.
 // Never intercept public reader, external live services, or private network API requests.
-const VERSION='2.2',MARKER='<meta name="wtle-build" content="2.2">';
+const VERSION='2.3',MARKER='<meta name="wtle-build" content="2.3">';
 const BASE=new URL('./',self.location.href),INDEX=new URL('index.html',BASE).href;
-const CACHE_PREFIX='wtle-shell:'+BASE.pathname+':',CACHE=CACHE_PREFIX+'v22';
+const CACHE_PREFIX='wtle-shell:'+BASE.pathname+':',CACHE=CACHE_PREFIX+'v23';
 const SHELL=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'].map(x=>new URL(x,BASE).href);
 async function cacheShell(){
  // Fetch without stale HTTP cache, validate the build before committing the new shell.
